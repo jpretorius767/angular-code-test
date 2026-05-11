@@ -1,0 +1,166 @@
+$spacing-xs: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$color-text-primary: #1a1a1a;
+$color-text-secondary: #757575;
+$font-display: 'Playfair Display', Georgia, serif;
+
+.vehicle-card {
+  display: flex;
+  flex-direction: row; // Mobile: horizontal
+  gap: $spacing-md;
+  padding: $spacing-md 0;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  // Tablet & Desktop: vertical card layout
+  @media (min-width: 768px) {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  // ── Media ────────────────────────────────────────────────────────────────
+
+  &__media {
+    flex-shrink: 0;
+    width: 160px; // Mobile: fixed width thumbnail
+
+    @media (min-width: 768px) {
+      width: 100%; // Tablet/Desktop: full width
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1; // Mobile: square (1x1 image)
+    object-fit: cover;
+
+    @media (min-width: 768px) {
+      aspect-ratio: 16 / 9; // Tablet/Desktop: wide (16x9 image)
+    }
+  }
+
+  // ── Body ─────────────────────────────────────────────────────────────────
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $spacing-xs;
+
+    @media (min-width: 768px) {
+      padding: $spacing-lg $spacing-md $spacing-md;
+    }
+  }
+
+  &__name {
+    display: inline-block;
+    font-family: $font-display;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    margin: 0;
+
+    @media (min-width: 768px) {
+      font-size: 1rem;
+    }
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-weight: 300;
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+    margin: 0;
+    letter-spacing: 0.03em;
+  }
+
+  &__description {
+    font-family: $font-display;
+    font-weight: 300;
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  // ── Read more toggle ─────────────────────────────────────────────────────
+
+  &__toggle {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: $font-display;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+    color: $color-text-primary;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    @media (min-width: 768px) {
+      align-self: center;
+    }
+  }
+
+  // ── Expanded detail panel ── //
+
+  &__detail {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+      max-height 0.3s ease,
+      opacity 0.3s ease;
+
+    &--open {
+      max-height: 200px;
+      opacity: 1;
+    }
+  }
+
+  &__detail-item {
+    font-family: $font-display;
+    font-size: 0.8125rem;
+    font-weight: 300;
+    color: $color-text-secondary;
+    margin: $spacing-xs 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__detail-label {
+    font-weight: 500;
+    color: $color-text-primary;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}

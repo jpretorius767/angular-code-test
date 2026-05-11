@@ -1,0 +1,20 @@
+<section class="vehicle-list" aria-label="Vehicle listings" aria-live="polite">
+  @if (isLoading()) {
+    <app-loading-spinner />
+  } @else if (error()) {
+    <div class="vehicle-list__error" role="alert">
+      <p>{{ error() }}</p>
+    </div>
+  } @else {
+    <ul class="vehicle-list__grid" role="list">
+      @for (vehicle of vehicles(); track vehicle.id; let i = $index) {
+        <li class="vehicle-list__item">
+          <app-vehicle-card
+            [vehicle]="vehicle"
+            [animationDelay]="i * 100"
+          />
+        </li>
+      }
+    </ul>
+  }
+</section>

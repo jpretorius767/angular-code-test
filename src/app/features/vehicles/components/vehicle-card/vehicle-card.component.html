@@ -1,0 +1,82 @@
+<article
+  class="vehicle-card"
+  [class.vehicle-card--visible]="isVisible()"
+  [attr.aria-label]="vehicle().name"
+>
+  <!-- Mobile layout: image left, content right -->
+  <!-- Tablet/Desktop: image top, content below -->
+  <div class="vehicle-card__media">
+    <img
+      class="vehicle-card__image"
+      [ngSrc]="heroImageUrl"
+      [alt]="vehicleAlt"
+      loading="lazy"
+      width="640"
+      height="360"
+    />
+  </div>
+
+  <div class="vehicle-card__body">
+    <h2 class="vehicle-card__name">{{ vehicle().name }}</h2>
+
+    @if (vehicle().price) {
+      <p class="vehicle-card__price">
+        From {{ vehicle().price }}
+      </p>
+    }
+
+    @if (vehicle().description) {
+      <p class="vehicle-card__description">{{ vehicle().description }}</p>
+    }
+
+    <!-- "Read more" toggle for additional detail (nice-to-have) -->
+    @if (vehicle().meta.bodystyles || vehicle().meta.emissions) {
+      <button
+        class="vehicle-card__cta"
+        type="button"
+        (click)="openModal()"
+      >
+        View details
+      </button>
+
+      <div
+        [id]="'detail-' + vehicle().id"
+        class="vehicle-card__detail"
+        role="region"
+      >
+        @if (vehicle().meta.bodystyles) {
+          <p class="vehicle-card__detail-item">
+            <span class="vehicle-card__detail-label">Body Style</span>
+            {{ vehicle().meta.bodystyles }}
+          </p>
+        }
+        @if (vehicle().meta.emissions) {
+          <p class="vehicle-card__detail-item">
+            <span class="vehicle-card__detail-label">Emissions</span>
+            {{ vehicle().meta.emissions }}
+          </p>
+        }
+      </div>
+    }
+  </div>
+</article>
+
+
+<app-modal
+  [isOpen]="isModalOpen()"
+  [title]="vehicle().name"
+  (closed)="closeModal()"
+>
+  @if (vehicle().meta.bodystyles) {
+    <p class="vehicle-card__detail-item">
+      <span class="vehicle-card__detail-label">Body Style</span>
+      {{ vehicle().meta.bodystyles }}
+    </p>
+  }
+  @if (vehicle().meta.emissions) {
+    <p class="vehicle-card__detail-item">
+      <span class="vehicle-card__detail-label">Emissions</span>
+      {{ vehicle().meta.emissions.value }}
+    </p>
+  }
+</app-modal>
